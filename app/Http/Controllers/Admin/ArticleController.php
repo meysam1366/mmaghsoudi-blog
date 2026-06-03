@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Models\Category;
+use Illuminate\Http\Request;
+
+class ArticleController extends Controller
+{
+    public function index()
+    {
+        $articles = Article::all();
+        return view('admin.article.index', compact('articles'));
+    }
+
+    public function create()
+    {
+        $categories = Category::all();
+        return view('admin.article.create', compact('categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $article = new Article();
+        $article->user_id = 1;
+        $article->category_id = $request->category_id;
+        $article->title = $request->title;
+        $article->except = $request->except;
+        $article->description = $request->description;
+        $article->tags = implode(',', $request->tags);
+        $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : '';
+        $article->status = $request->status == 1 ? 1 : 0;
+        $article->save();
+        return redirect()->route('panel.articles.index');
+    }
+
+    public function edit(Article $article)
+    {
+        $categories = Category::all();
+        return view('admin.article.edit', compact('article', 'categories'));
+    }
+
+    public function update(Request $request, Article $article)
+    {
+        $article->user_id = 1;
+        $article->category_id = $request->category_id;
+        $article->title = $request->title;
+        $article->except = $request->except;
+        $article->description = $request->description;
+        $article->tags = implode(',', $request->tags);
+        $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : $article->image;
+        $article->status = $request->status == 1 ? 1 : 0;
+        $article->save();
+        return redirect()->route('panel.articles.index');
+    }
+
+    public function destroy(Article $article)
+    {
+        $article->delete();
+        return redirect()->route('panel.articles.index');
+    }
+
+    public function upload_image($file)
+    {
+        $file_name = $file->getClientOriginalName();
+        $file->move(public_path('images'), $file_name);
+        return '/images/'.$file_name;
+    }
+}
