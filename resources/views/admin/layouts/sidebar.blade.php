@@ -6,10 +6,6 @@
                 <!-- Sidebar navigation-->
                 <nav class="sidebar-nav">
                     <ul id="sidebarnav">
-                        <li class="nav-small-cap">
-                            <i class="mdi mdi-dots-horizontal"></i>
-                            <span class="hide-menu">Personal</span>
-                        </li>
                         <li class="sidebar-item">
                             <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{ route('panel.admin') }}">
                                 <i class="mdi mdi-av-timer"></i>
@@ -52,6 +48,26 @@
                                     <a href="{{ route('panel.articles.create') }}" class="sidebar-link">
                                         <i class="mdi mdi-format-align-right"></i>
                                         <span class="hide-menu"> مقاله جدید </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                <i class="mdi mdi-crop-square"></i>
+                                <span class="hide-menu">کاربران </span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse  first-level">
+                                <li class="sidebar-item">
+                                    <a href="{{ route('panel.users.index') }}" class="sidebar-link">
+                                        <i class="mdi mdi-format-align-left"></i>
+                                        <span class="hide-menu"> لیست کاربران </span>
+                                    </a>
+                                </li>
+                                <li class="sidebar-item">
+                                    <a href="{{ route('panel.users.create') }}" class="sidebar-link">
+                                        <i class="mdi mdi-format-align-right"></i>
+                                        <span class="hide-menu"> کاربر جدید </span>
                                     </a>
                                 </li>
                             </ul>

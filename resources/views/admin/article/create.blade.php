@@ -46,7 +46,7 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">ایجاد مقاله جدید</h4>
-                            <h6 class="card-subtitle"> از فرم زیر برای ایجاد دسته بتدی جدید میتوانید استفاده کنید </h6>
+                            <h6 class="card-subtitle"> از فرم زیر برای ایجاد مقاله جدید میتوانید استفاده کنید </h6>
                             <form method="POST" action="{{ route('panel.articles.store') }}" class="m-t-30" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">

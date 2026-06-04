@@ -10,16 +10,16 @@
             <div class="page-breadcrumb">
                 <div class="row">
                     <div class="col-5 align-self-center">
-                        <h4 class="page-title">Dashboard</h4>
+                        <h4 class="page-title">پنل مدیریت وبلاگ</h4>
                     </div>
                     <div class="col-7 align-self-center">
                         <div class="d-flex align-items-center justify-content-end">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item">
-                                        <a href="#">Home</a>
+                                        <a href="/">خانه</a>
                                     </li>
-                                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                                    <li class="breadcrumb-item active" aria-current="page">داشبورد</li>
                                 </ol>
                             </nav>
                         </div>
@@ -44,16 +44,16 @@
                                     <div class="d-flex no-block align-items-center">
                                         <div>
                                             <i class="mdi mdi-emoticon font-20 text-muted"></i>
-                                            <p class="font-16 m-b-5">New Clients</p>
+                                            <p class="font-16 m-b-5">کاربران</p>
                                         </div>
                                         <div class="ml-auto">
-                                            <h1 class="font-light text-right">23</h1>
+                                            <h1 class="font-light text-right">{{ $total_users }}</h1>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="progress">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 100%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
@@ -68,16 +68,16 @@
                                     <div class="d-flex no-block align-items-center">
                                         <div>
                                             <i class="mdi mdi-image font-20  text-muted"></i>
-                                            <p class="font-16 m-b-5">New Projects</p>
+                                            <p class="font-16 m-b-5">دسته بندی ها</p>
                                         </div>
                                         <div class="ml-auto">
-                                            <h1 class="font-light text-right">169</h1>
+                                            <h1 class="font-light text-right">{{ $total_categories }}</h1>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="progress">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 60%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 100%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
@@ -92,16 +92,16 @@
                                     <div class="d-flex no-block align-items-center">
                                         <div>
                                             <i class="mdi mdi-currency-eur font-20 text-muted"></i>
-                                            <p class="font-16 m-b-5">New Invoices</p>
+                                            <p class="font-16 m-b-5">مقالات</p>
                                         </div>
                                         <div class="ml-auto">
-                                            <h1 class="font-light text-right">157</h1>
+                                            <h1 class="font-light text-right">{{ $total_articles }}</h1>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="progress">
-                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 65%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-purple" role="progressbar" style="width: 100%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
@@ -116,16 +116,16 @@
                                     <div class="d-flex no-block align-items-center">
                                         <div>
                                             <i class="mdi mdi-poll font-20 text-muted"></i>
-                                            <p class="font-16 m-b-5">New Sales</p>
+                                            <p class="font-16 m-b-5">نویسنده ها</p>
                                         </div>
                                         <div class="ml-auto">
-                                            <h1 class="font-light text-right">236</h1>
+                                            <h1 class="font-light text-right">{{ $total_authors }}</h1>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="progress">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 70%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 100%; height: 6px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
@@ -591,8 +591,8 @@
             <!-- footer -->
             <!-- ============================================================== -->
             <footer class="footer text-center">
-                All Rights Reserved by Nice admin. Designed and Developed by
-                <a href="https://wrappixel.com">WrapPixel</a>.
+                تمامی حقوق برای ما محفوظ است
+                <a href="{{ env('APP_URL') }}">{{ env('APP_NAME') }}</a>.
             </footer>
             <!-- ============================================================== -->
             <!-- End footer -->
