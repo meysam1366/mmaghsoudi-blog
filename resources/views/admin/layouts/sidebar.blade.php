@@ -73,10 +73,13 @@
                             </ul>
                         </li>
                         <li class="sidebar-item">
-                            <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{ route('panel.logout') }}" aria-expanded="false">
-                                <i class="mdi mdi-directions"></i>
-                                <span class="hide-menu">خروج</span>
-                            </a>
+                            <form action="{{ route('logout') }}" method="POST" class="sidebar-link waves-effect waves-dark sidebar-link">
+                                @csrf
+                                <button type="submit">
+                                    <i class="mdi mdi-directions"></i>
+                                    <span class="hide-menu">خروج</span>
+                                </button>
+                            </form>
                         </li>
                     </ul>
                 </nav>

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('articles', [ArticleController::class, 'index'])->name('articles');
+Route::get('article/{id}', [ArticleController::class, 'show'])->name('article');
 Route::get('author', [AuthorController::class, 'index'])->name('author');
 Route::get('about', [AboutController::class, 'index'])->name('about');
 Route::get('contact', [ContactController::class, 'index'])->name('contact');

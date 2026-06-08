@@ -47,6 +47,7 @@
                                         <th>شناسه مقاله</th>
                                         <th>دسته بندی</th>
                                         <th>عنوان مقاله</th>
+                                        <th>slug مقاله</th>
                                         <th>وضعیت</th>
                                         <th>تعداد بازدید</th>
                                         <th>تاریح ایجاد مقاله</th>
@@ -59,6 +60,7 @@
                                             <td>{{ $article->id }}</td>
                                             <td>{{ $article->category->name }}</td>
                                             <td>{{ $article->title }}</td>
+                                            <td>{{ $article->slug }}</td>
                                             <td>{{ $article->status == 1 ? 'فعال' : 'غیرفعال' }}</td>
                                             <td>{{ $article->views }}</td>
                                             <td>{{ $article->created_at->diffForHumans()}}</td>
@@ -79,6 +81,7 @@
                                         <th>شناسه مقاله</th>
                                         <th>دسته بندی</th>
                                         <th>عنوان مقاله</th>
+                                        <th>slug مقاله</th>
                                         <th>وضعیت</th>
                                         <th>تعداد بازدید</th>
                                         <th>تاریح ایجاد مقاله</th>

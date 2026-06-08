@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\Article;
+use Illuminate\Support\Str;
+
+class ArticleObserver
+{
+    /**
+     * Handle the Article "created" event.
+     */
+    public function created(Article $article): void
+    {
+        $article->slug = Str::slug($article->title);
+        $article->save();
+    }
+
+    /**
+     * Handle the Article "updated" event.
+     */
+    public function updated(Article $article): void
+    {
+        $article->slug = Str::slug($article->title);
+        $article->save();
+    }
+
+    /**
+     * Handle the Article "deleted" event.
+     */
+    public function deleted(Article $article): void
+    {
+        //
+    }
+
+    /**
+     * Handle the Article "restored" event.
+     */
+    public function restored(Article $article): void
+    {
+        //
+    }
+
+    /**
+     * Handle the Article "force deleted" event.
+     */
+    public function forceDeleted(Article $article): void
+    {
+        //
+    }
+
+    public function saving(Article $article): void
+    {
+        if ($article->isDirty('title')) {
+            $article->slug = $this->generateSlug($article->title);
+        }
+    }
+
+    public function generateSlug($slug) : string
+    {
+        $slug = trim($slug);
+
+        $slug = preg_replace('/[^\p{L}\p{N}\s-]+/u', '', $slug);
+        $slug = preg_replace('/\s+/', '-', $slug);
+
+        return mb_strtolower($slug);
+    }
+}

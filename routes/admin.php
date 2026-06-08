@@ -14,5 +14,4 @@ Route::prefix('dashboard')
         Route::resource('categories', CategoryController::class);
         Route::resource('articles', AdminArticleController::class);
         Route::resource('users', UserController::class);
-        Route::get('logout', [AdminController::class, 'logout'])->name('logout');
     });
