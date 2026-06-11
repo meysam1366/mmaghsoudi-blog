@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ArticleController extends Controller
 {
@@ -44,6 +45,8 @@ class ArticleController extends Controller
 
     public function update(Request $request, Article $article)
     {
+        Gate::authorize('update', $article);
+
         $article->user_id = 1;
         $article->category_id = $request->category_id;
         $article->title = $request->title;
@@ -58,8 +61,9 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        Gate::authorize('delete', $article);
         $article->delete();
-        return redirect()->route('panel.articles.index');
+        return redirect()->route('panel.articles.index', ['user' => request()->user()->id]);
     }
 
     public function upload_image($file)
