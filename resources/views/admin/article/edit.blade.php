@@ -14,7 +14,7 @@
         <div class="page-breadcrumb">
             <div class="row">
                 <div class="col-5 align-self-center">
-                    <h4 class="page-title">مقاله جدید</h4>
+                    <h4 class="page-title">ویرایش مقاله</h4>
                 </div>
                 <div class="col-7 align-self-center">
                     <div class="d-flex align-items-center justify-content-end">
@@ -45,8 +45,8 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">ایجاد مقاله جدید</h4>
-                            <h6 class="card-subtitle"> از فرم زیر برای ایجاد دسته بتدی جدید میتوانید استفاده کنید </h6>
+                            <h4 class="card-title">ویرایش مقاله</h4>
+                            <h6 class="card-subtitle"> از فرم زیر برای ویرایش دسته بتدی میتوانید استفاده کنید </h6>
                             <form method="POST" action="{{ route('panel.articles.update', $article->id) }}" class="m-t-30" enctype="multipart/form-data">
                                 @csrf
                                 @method('PATCh')
@@ -109,6 +109,10 @@
                                 <div class="custom-control custom-checkbox mr-sm-2 m-b-15">
                                     <input type="checkbox" name="status" class="custom-control-input" {{ $article->status == 1 ? 'checked' : '' }} id="status" value="1">
                                     <label class="custom-control-label" for="status">فعال / غیر فعال</label>
+                                </div>
+                                <div class="custom-control custom-checkbox mr-sm-2 m-b-15">
+                                    <input type="checkbox" name="special" class="custom-control-input" {{ $article->special == 1 ? 'checked' : '' }} id="special" value="1">
+                                    <label class="custom-control-label" for="special">ویژه؟</label>
                                 </div>
                                 <button type="submit" class="btn btn-primary">ایجاد</button>
                             </form>

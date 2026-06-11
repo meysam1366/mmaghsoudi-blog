@@ -73,28 +73,38 @@
                                     <fieldset class="form-group">
                                         <input type="file" class="form-control-file" name="image" id="image">
                                     </fieldset>
-                                    @error('name')
+                                    @error('image')
                                         <i class="badge badge-danger">{{ $message }}</i>
                                     @enderror
                                 </div>
                                 <div class="form-group">
                                     <label for="except">خلاصه مقاله</label>
                                     <textarea name="except" id="except" cols="50" rows="15" class="ckeditor"></textarea>
+                                    @error('except')
+                                        <i class="badge badge-danger">{{ $message }}</i>
+                                    @enderror
                                 </div>
                                 <div class="form-group">
                                     <label for="description">متن مقاله</label>
                                     <textarea name="description" id="description" cols="50" rows="15" class="ckeditor"></textarea>
+                                    @error('description')
+                                        <i class="badge badge-danger">{{ $message }}</i>
+                                    @enderror
                                 </div>
                                 <div class="form-group">
                                     <label for="tags">برچسب ها</label>
                                     <select class="select2 form-control custom-select" multiple="" id="tags" name="tags[]" style="width: 50%; height:36px;"></select>
-                                    @error('category_id')
+                                    @error('tags')
                                         <i class="badge badge-danger">{{ $message }}</i>
                                     @enderror
                                 </div>
                                 <div class="custom-control custom-checkbox mr-sm-2 m-b-15">
                                     <input type="checkbox" name="status" class="custom-control-input" checked id="status" value="1">
                                     <label class="custom-control-label" for="status">فعال / غیر فعال</label>
+                                </div>
+                                <div class="custom-control custom-checkbox mr-sm-2 m-b-15">
+                                    <input type="checkbox" name="special" class="custom-control-input" id="special" value="1">
+                                    <label class="custom-control-label" for="special">ویژه؟</label>
                                 </div>
                                 <button type="submit" class="btn btn-primary">ایجاد</button>
                             </form>

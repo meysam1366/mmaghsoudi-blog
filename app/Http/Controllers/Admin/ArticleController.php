@@ -33,6 +33,7 @@ class ArticleController extends Controller
         $article->tags = implode(',', $request->tags);
         $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : '';
         $article->status = $request->status == 1 ? 1 : 0;
+        $article->special = $request->special == 1 ? 1 : 0;
         $article->save();
         return redirect()->route('panel.articles.index');
     }
@@ -55,6 +56,7 @@ class ArticleController extends Controller
         $article->tags = implode(',', $request->tags);
         $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : $article->image;
         $article->status = $request->status == 1 ? 1 : 0;
+        $article->special = $request->special == 1 ? 1 : 0;
         $article->save();
         return redirect()->route('panel.articles.index');
     }

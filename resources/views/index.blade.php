@@ -7,13 +7,13 @@
             <h1 class="fade-in">به <span class="gradient-text">وبلاگ فارسی</span> خوش آمدید</h1>
             <p class="fade-in-delay-1">مقالات تخصصی در زمینه برنامه‌نویسی، طراحی وب و فناوری‌های نوین</p>
             <div class="btn-group fade-in-delay-2">
-                <a href="articles.html" class="btn btn-primary">
+                <a href="{{ route('articles') }}" class="btn btn-primary">
                     مشاهده مقالات
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                     </svg>
                 </a>
-                <a href="about.html" class="btn btn-secondary">درباره من</a>
+                <a href="{{ route('about') }}" class="btn btn-secondary">درباره من</a>
             </div>
         </div>
     </section>
