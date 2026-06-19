@@ -6,13 +6,14 @@
     <title>وبلاگ فارسی - صفحه اصلی</title>
     <meta name="description" content="وبلاگ فارسی با مقالات تخصصی در زمینه برنامه‌نویسی، طراحی و فناوری">
     <link rel="stylesheet" href="/assets/css/output.css">
+    @yield('header_style')
 </head>
 <body>
     <!-- هدر -->
     <header class="header">
         <div class="container">
             <div class="header-inner">
-                <a href="/" class="logo">وبلاگ فارسی</a>
+                <a href="{{ route('/') }}" class="logo">{{ env('APP_NAME') }}</a>
 
                 <nav>
                     <ul class="nav-links">

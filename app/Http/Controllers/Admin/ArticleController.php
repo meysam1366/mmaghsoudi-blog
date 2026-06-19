@@ -28,7 +28,7 @@ class ArticleController extends Controller
         $article->user_id = 1;
         $article->category_id = $request->category_id;
         $article->title = $request->title;
-        $article->except = $request->except;
+        $article->excerpt = $request->excerpt;
         $article->description = $request->description;
         $article->tags = implode(',', $request->tags);
         $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : '';
@@ -51,7 +51,7 @@ class ArticleController extends Controller
         $article->user_id = 1;
         $article->category_id = $request->category_id;
         $article->title = $request->title;
-        $article->except = $request->except;
+        $article->excerpt = $request->excerpt;
         $article->description = $request->description;
         $article->tags = implode(',', $request->tags);
         $article->image = $request->file('image') != null ? $this->upload_image($request->file('image')) : $article->image;

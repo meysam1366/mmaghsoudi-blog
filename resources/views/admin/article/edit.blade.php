@@ -82,9 +82,9 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="except">خلاصه مقاله</label>
-                                    <textarea name="except" id="except" cols="50" rows="15" class="ckeditor">{{ $article->except }}</textarea>
-                                    @error('except')
+                                    <label for="excerpt">خلاصه مقاله</label>
+                                    <textarea name="excerpt" id="excerpt" cols="50" rows="15" class="ckeditor">{{ $article->excerpt }}</textarea>
+                                    @error('excerpt')
                                         <i class="badge badge-danger">{{ $message }}</i>
                                     @enderror
                                 </div>
